@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% include 'assets/plugins.html' %}
+</head>
+<body>
+    {% include 'assets/header.html' %}
+    <div class="container-fluid">
+    <h1 class="modal-header">List of Users</h1>
+    <ul class="list-group">
+        {% for user in users %}
+        <li class="list-item-group">{{user.name}} {{user.age}}</li>
+        {% endfor %}
+    </ul>
+
+    <h1 class="modal-header">List of users in Table</h1>
+    <table class="table table-hover table-bordered">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Phones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{user.name}}</td>
+            <td>{{user.age}}</td>
+            <td>State : {{user.address.state}}, City : {{user.address.city}}, Pincode : {{user.address.pincode}} </td>
+            <td>
+                <ol type="i">
+                    {% for phone in user.phones %}
+                    <li>{{phone}}</li>
+                    {% endfor %}
+                </ol>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% include 'assets/footer.html' %}
+</body>
+</html>
